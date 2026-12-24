@@ -1,0 +1,36 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="380" height="224" viewBox="0 0 380 224" font-family="-apple-system, 'Segoe UI', Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="ah" viewBox="0 0 10 10" refX="10" refY="5" markerUnits="userSpaceOnUse" markerWidth="10" markerHeight="10" orient="auto">
+      <path d="M0,0 L10,5 L0,10 z" fill="#475569"/>
+    </marker>
+  </defs>
+  <rect x="0.5" y="0.5" width="379" height="223" rx="10" fill="#ffffff" stroke="#e2e8f0"/>
+
+  <!-- arrows (orthogonal, rounded corners) -->
+  <g fill="none" stroke="#475569" stroke-width="2" marker-end="url(#ah)">
+    <!-- planner -> intent -->
+    <path d="M62,64 V49 Q62,35 76,35 H133"/>
+    <!-- intent -> worker -->
+    <path d="M247,35 H304 Q318,35 318,49 V64"/>
+    <!-- worker -> fact / finding -->
+    <path d="M318,160 V175 Q318,189 304,189 H277"/>
+    <!-- fact / finding -> planner -->
+    <path d="M103,189 H76 Q62,189 62,175 V160"/>
+  </g>
+
+  <!-- role: planner -->
+  <circle cx="62" cy="112" r="46" fill="#eff6ff" stroke="#3b82f6" stroke-width="2"/>
+  <text x="62" y="118" text-anchor="middle" font-size="17" font-weight="600" fill="#1e3a8a">planner</text>
+
+  <!-- role: worker -->
+  <circle cx="318" cy="112" r="46" fill="#f0fdf4" stroke="#22c55e" stroke-width="2"/>
+  <text x="318" y="118" text-anchor="middle" font-size="17" font-weight="600" fill="#14532d">worker</text>
+
+  <!-- data: intent -->
+  <rect x="135" y="16" width="110" height="38" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="190" y="40" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b" font-family="ui-monospace, Menlo, Consolas, monospace">intent</text>
+
+  <!-- data: fact / finding -->
+  <rect x="105" y="170" width="170" height="38" rx="7" fill="#f8fafc" stroke="#94a3b8" stroke-width="1.5"/>
+  <text x="190" y="194" text-anchor="middle" font-size="15" font-weight="600" fill="#1e293b" font-family="ui-monospace, Menlo, Consolas, monospace">fact / finding</text>
+</svg>
