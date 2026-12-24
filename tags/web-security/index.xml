@@ -1380,11 +1380,11 @@ data-copied-label="已複製！"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;但結果卻是失敗的，理由是引號「 &amp;rsquo; 」、「 &amp;quot; 」都被網站跳脫成「 &amp;rsquo; 」、「 &amp;quot; 」。&lt;/p&gt;
+&lt;p&gt;但結果卻是失敗的，理由是引號「 ' 」、「 &amp;quot; 」都被網站跳脫成「 ' 」、「 &amp;quot; 」。&lt;/p&gt;
 &lt;p&gt;此處就必須用到 PHP Array 的一個有趣特性，依據官方的說法&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2017/08/lfi_leads_to_rce_via_session_file_3.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;包含有合法整數型值的字符串會被轉換為整數型。例如鍵名 &amp;ldquo;8&amp;rdquo; 實際會被儲存為 8。但是 &amp;ldquo;08&amp;rdquo; 則不會強制轉換，因為其不是一個合法的十進制數值。
+&lt;p&gt;包含有合法整數型值的字符串會被轉換為整數型。例如鍵名 &amp;quot;8&amp;quot; 實際會被儲存為 8。但是 &amp;quot;08&amp;quot; 則不會強制轉換，因為其不是一個合法的十進制數值。
 這意味著當請求的 GET 參數長這個樣子&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
@@ -1400,7 +1400,7 @@ data-copied-label="已複製！"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;我們就可以透過 $_GET[&amp;lsquo;1&amp;rsquo;] 或 $_GET[1] 取得 &amp;lsquo;Hello,world!&amp;rsquo; 的字串&lt;/p&gt;
+&lt;p&gt;我們就可以透過 $_GET['1'] 或 $_GET[1] 取得 'Hello,world!' 的字串&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2017/08/lfi_leads_to_rce_via_session_file_4.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
 &lt;p&gt;即便引號被跳脫，我們仍然能順利獲取 GET 參數的內容，所以只要將原本的 payload 替換成以 $_GET[1] 獲取指令即可。&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;

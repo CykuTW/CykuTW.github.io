@@ -966,12 +966,12 @@ data-copied-label="已複製！"
 &lt;p&gt;原始的題目說明很單純：&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;h4&gt;Criminals&lt;span class="hx:absolute hx:-mt-20" id="criminals"&gt;&lt;/span&gt;
-&lt;a href="#criminals" class="subheading-anchor" aria-label="此章節的永久連結"&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Hey, Rebellious member, let&amp;rsquo;s hack this Bloodsuckers web app. I think they keep some secret.
+&lt;a href="#criminals" class="subheading-anchor" aria-label="此章節的永久連結"&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Hey, Rebellious member, let's hack this Bloodsuckers web app. I think they keep some secret.
 點開網頁應用程式的連結，也是一個很單純的搜尋頁面：&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2017/10/pwn2win-ctf-2017-write-up-web-criminals-1.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
 &lt;p&gt;簡單嘗試一下 /robots.txt、/.git/、/.svn/ 等路徑，發現都是 404 的結果，再配合題目敘述，推測可能是要打 SQL Injection。&lt;/p&gt;
-&lt;p&gt;嘗試 Fuzzing 所有的欄位，直接全部輸入一些奇怪符號「aaa&amp;rsquo;&amp;quot;&amp;rsquo;#,」，順利噴出一連串錯誤訊息，並且發現 Order 欄位是 Injectable 的。&lt;/p&gt;
+&lt;p&gt;嘗試 Fuzzing 所有的欄位，直接全部輸入一些奇怪符號「aaa'&amp;quot;'#,」，順利噴出一連串錯誤訊息，並且發現 Order 欄位是 Injectable 的。&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2017/10/pwn2win-ctf-2017-write-up-web-criminals-2.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
 &lt;p&gt;測試了一下並根據錯誤訊息，發現後台使用的 DBMS 為 PostgreSQL，並且使用 Hibernate 的 ORM 框架。而查詢的 Query 格式如下，其中 &lt;strong&gt;{{ INJECTABLE }}&lt;/strong&gt; 即為注入點：&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
@@ -1016,7 +1016,7 @@ data-copied-label="已複製！"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2017/10/pwn2win-ctf-2017-write-up-web-criminals-5.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
-&lt;p&gt;緊接著利用 CAST( &amp;hellip; AS type ) 的子句觸發轉型錯誤的 Error，讓資料噴出來，順利獲得 DB 的使用者&lt;/p&gt;
+&lt;p&gt;緊接著利用 CAST( ... AS type ) 的子句觸發轉型錯誤的 Error，讓資料噴出來，順利獲得 DB 的使用者&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2017/10/pwn2win-ctf-2017-write-up-web-criminals-6.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
 &lt;p&gt;偷懶直接使用網上的 Cheat Sheet 中的 Payload，想將 table dump 出來&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
@@ -1044,7 +1044,7 @@ data-copied-label="已複製！"
 &lt;p&gt;結果卻噴出這個錯誤訊息 Σ(T□T)&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2017/10/pwn2win-ctf-2017-write-up-web-criminals-7.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
 &lt;p&gt;原來是因為 Query 中的 table 不是真實的 table，Hibernate 會將其再映射到資料庫中真實的 table，此 Query 似乎也不是普通的 SQL，是一種包裝過的 HQL。&lt;/p&gt;
-&lt;p&gt;於是我就踏上尋找如何繞過 Hibernate 限制的方法的旅途，但一直沒有搜尋到最重要的關鍵字，導致遲遲沒有結果。想嘗試將 Query 包成字串再讓其動態執行，但所爬到的資料都是利用建立自定義 function，再以 EXECUTE &amp;hellip; USING &amp;hellip; 敘述句來將字串作為 Query 執行，但在這題完全派不上用場 QQ。&lt;/p&gt;
+&lt;p&gt;於是我就踏上尋找如何繞過 Hibernate 限制的方法的旅途，但一直沒有搜尋到最重要的關鍵字，導致遲遲沒有結果。想嘗試將 Query 包成字串再讓其動態執行，但所爬到的資料都是利用建立自定義 function，再以 EXECUTE ... USING ... 敘述句來將字串作為 Query 執行，但在這題完全派不上用場 QQ。&lt;/p&gt;
 &lt;p&gt;比賽期間因為恰好有事沒有辦法解題，所以當在解這道題目時比賽也早已結束，而搜尋了數十篇文章資料都沒有結果，在無計可施的情況下，只好豁出去求助某位大神能否指引方向，那位大神看到後果然秒回我一個可以參考的簡報資料：&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://www.slideshare.net/0ang3el/new-methods-for-exploiting-orm-injections-in-java-applications"target="_blank" rel="noopener"&gt;New methods for exploiting ORM injections in Java applications by Mikhail Egorov and Sergey Soldatov&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;其中最關鍵的是 query_to_xml 這個函式，正是可以將某字串作為 Query 執行並將結果轉成 xml 回傳的神器！&lt;/p&gt;
@@ -1196,12 +1196,12 @@ data-copied-label="已複製！"
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2017/10/pwn2win-ctf-2017-write-up-web-criminals-13.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
 &lt;p&gt;總結一下，除了那簡報資料提及的 ORM Injection 技巧外，當遇到 PostgreSQL 的 Error-Based Injection 時，也能嘗試以下幾種方式將字串強制轉型成數字來達到利用 Error 獲取資料：&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;CAST( &amp;hellip; AS int )&lt;/li&gt;
-&lt;li&gt;CAST( ( chr(95) || &amp;hellip; ) AS int)&lt;/li&gt;
-&lt;li&gt;int4( &amp;hellip; )&lt;/li&gt;
-&lt;li&gt;int8( &amp;hellip; )&lt;/li&gt;
-&lt;li&gt;float4( &amp;hellip; )&lt;/li&gt;
-&lt;li&gt;float8( &amp;hellip; )&lt;/li&gt;
+&lt;li&gt;CAST( ... AS int )&lt;/li&gt;
+&lt;li&gt;CAST( ( chr(95) || ... ) AS int)&lt;/li&gt;
+&lt;li&gt;int4( ... )&lt;/li&gt;
+&lt;li&gt;int8( ... )&lt;/li&gt;
+&lt;li&gt;float4( ... )&lt;/li&gt;
+&lt;li&gt;float8( ... )&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;這段解題的路上真的非常坎坷，對 CTF 無經驗、對 Hibernate 毫無觀念、對 PostgreSQL 完全沒有接觸，感覺就像是裸身拿著一根樹枝參加世界大戰，在路上撿到一把左輪手槍，一路拚命爬到旗子前，結果發現大戰早已結束 N 個世紀。&lt;/p&gt;
 &lt;p&gt;但是過程中真的累積到不少寶貴、難得的經驗，很適合給像我這樣的新手作練習。似乎 Hibernate 也是很常見 Java 應用程式使用的框架，值得在有空時好好研究一下 Hibernate 的架構以及 HQL 和 SQL 的差異性。&lt;/p&gt;</description></item></channel></rss>

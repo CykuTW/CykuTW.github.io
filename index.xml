@@ -383,7 +383,7 @@ data-copied-label="已複製！"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;The first time I saw it, I thought it was just a simple SQL Injection that I could exploit as usual, I could be wrong. This code was found in a legacy API, there&amp;rsquo;s actually no database called &amp;ldquo;ReportsDB&amp;rdquo; in that MSSQL server. If we try to inject stacked query, MSSQL will just respond error and won&amp;rsquo;t execute the second query, because &amp;ldquo;ReportsDB&amp;rdquo; dosen&amp;rsquo;t exist.&lt;/p&gt;
+&lt;p&gt;The first time I saw it, I thought it was just a simple SQL Injection that I could exploit as usual, I could be wrong. This code was found in a legacy API, there's actually no database called &amp;quot;ReportsDB&amp;quot; in that MSSQL server. If we try to inject stacked query, MSSQL will just respond error and won't execute the second query, because &amp;quot;ReportsDB&amp;quot; dosen't exist.&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;pre&gt;&lt;code&gt;1&amp;gt; select ReportsDB..foobar; waitfor delay &amp;#39;00:00:03&amp;#39;; -- .*
 2&amp;gt; go
@@ -400,7 +400,7 @@ data-copied-label="已複製！"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;Then I tried to use subquery to create a table called &amp;ldquo;ReportsDB&amp;rdquo; but got error again.&lt;/p&gt;
+&lt;p&gt;Then I tried to use subquery to create a table called &amp;quot;ReportsDB&amp;quot; but got error again.&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;pre&gt;&lt;code&gt;1&amp;gt; select ReportsDB..foobar from (select 1 as foobar) as ReportsDB;
 2&amp;gt; go
@@ -417,7 +417,7 @@ data-copied-label="已複製！"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;&amp;ldquo;Invalid column name&amp;rdquo; is an interesting result, it means that MSSQL considers &amp;ldquo;ReportsDB..foobar&amp;rdquo; to be &lt;code&gt;&amp;lt;table_name&amp;gt;.&amp;lt;column_name&amp;gt;.&amp;lt;something&amp;gt;&lt;/code&gt; instead of &lt;code&gt;&amp;lt;database_name&amp;gt;.&amp;lt;schema_name&amp;gt;.&amp;lt;column_name&amp;gt;&lt;/code&gt;. The database_name is ReportsDB and column_name is an empty string now, the next question which I was thinking is that &amp;ldquo;Can I define a column_name with empty string using AS statement?&amp;rdquo;. The answer is NO.&lt;/p&gt;
+&lt;p&gt;&amp;quot;Invalid column name&amp;quot; is an interesting result, it means that MSSQL considers &amp;quot;ReportsDB..foobar&amp;quot; to be &lt;code&gt;&amp;lt;table_name&amp;gt;.&amp;lt;column_name&amp;gt;.&amp;lt;something&amp;gt;&lt;/code&gt; instead of &lt;code&gt;&amp;lt;database_name&amp;gt;.&amp;lt;schema_name&amp;gt;.&amp;lt;column_name&amp;gt;&lt;/code&gt;. The database_name is ReportsDB and column_name is an empty string now, the next question which I was thinking is that &amp;quot;Can I define a column_name with empty string using AS statement?&amp;quot;. The answer is NO.&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;pre&gt;&lt;code&gt;1&amp;gt; select ReportsDB..foobar from (select 1 as &amp;#39;&amp;#39;) as ReportsDB;
 2&amp;gt; go
@@ -438,7 +438,7 @@ data-copied-label="已複製！"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;I also tried to create a column called &amp;ldquo;.foobar&amp;rdquo;, which is a valid column name, but MSSQL never considers that the second dot of &amp;ldquo;ReportsDB..foobar&amp;rdquo; is the part of the column name.&lt;/p&gt;
+&lt;p&gt;I also tried to create a column called &amp;quot;.foobar&amp;quot;, which is a valid column name, but MSSQL never considers that the second dot of &amp;quot;ReportsDB..foobar&amp;quot; is the part of the column name.&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;pre&gt;&lt;code&gt;1&amp;gt; select ReportsDB..foobar from (select 1 as [.foobar]) as ReportsDB;
 2&amp;gt; go
@@ -455,7 +455,7 @@ data-copied-label="已複製！"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;It seems to end, but it can&amp;rsquo;t be, can it?&lt;/p&gt;
+&lt;p&gt;It seems to end, but it can't be, can it?&lt;/p&gt;
 &lt;p&gt;&lt;strong&gt;Space Trimming to the Rescue&lt;/strong&gt;&lt;/p&gt;
 &lt;p&gt;In MSSQL, trailing whitespace is valid when defining column names, and it does work if the statement of SELECT uses a column name that contains trailing whitespace.&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
@@ -520,7 +520,7 @@ data-copied-label="已複製！"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;Apparently, MSSQL does some kind of trimming for whitespace when processing column names. So what if you just use a single whitespace as the column name? The answer is &amp;ldquo;It still works&amp;rdquo;.&lt;/p&gt;
+&lt;p&gt;Apparently, MSSQL does some kind of trimming for whitespace when processing column names. So what if you just use a single whitespace as the column name? The answer is &amp;quot;It still works&amp;quot;.&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;pre&gt;&lt;code&gt;1&amp;gt; select [ReportsDB].[ ] from (select 1 as [ ]) as ReportsDB;
 2&amp;gt; go
@@ -557,9 +557,9 @@ data-copied-label="已複製！"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;IT WORKS..&lt;/p&gt;
-&lt;p&gt;MSSQL accepts empty string as column name with &lt;code&gt;..&lt;/code&gt; syntax. What&amp;rsquo;s happening is that MSSQL considers &lt;code&gt;ReportsDB.&lt;/code&gt; (empty string as column name) to be a valid field, &lt;code&gt;1&lt;/code&gt; to be the value of this field, and &lt;code&gt;int&lt;/code&gt; to be the date type of the field. It tried to look for a property named &lt;code&gt;foobar&lt;/code&gt; under int data type but coudn&amp;rsquo;t find it. The column name in the first SELECT is defined as an empty string, the column name in the subquery is defined as a whitespace, and MSSQL does some kind of whitespace trimming to assume that the two column names are the same, so it ends up working.&lt;/p&gt;
+&lt;p&gt;MSSQL accepts empty string as column name with &lt;code&gt;..&lt;/code&gt; syntax. What's happening is that MSSQL considers &lt;code&gt;ReportsDB.&lt;/code&gt; (empty string as column name) to be a valid field, &lt;code&gt;1&lt;/code&gt; to be the value of this field, and &lt;code&gt;int&lt;/code&gt; to be the date type of the field. It tried to look for a property named &lt;code&gt;foobar&lt;/code&gt; under int data type but coudn't find it. The column name in the first SELECT is defined as an empty string, the column name in the subquery is defined as a whitespace, and MSSQL does some kind of whitespace trimming to assume that the two column names are the same, so it ends up working.&lt;/p&gt;
 &lt;p&gt;How do we define the property of a data type in SELECT?&lt;/p&gt;
-&lt;p&gt;In fact, we don&amp;rsquo;t need to do this at all, why not just use existing objects in MSSQL? So I randomly chose a data type called &lt;code&gt;geometry&lt;/code&gt; which has a lots of properies such as &lt;code&gt;STY&lt;/code&gt;. In short, I constructed a SQL like the one below, and it worked perfectly!&lt;/p&gt;
+&lt;p&gt;In fact, we don't need to do this at all, why not just use existing objects in MSSQL? So I randomly chose a data type called &lt;code&gt;geometry&lt;/code&gt; which has a lots of properies such as &lt;code&gt;STY&lt;/code&gt;. In short, I constructed a SQL like the one below, and it worked perfectly!&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;pre&gt;&lt;code&gt;1&amp;gt; select ReportsDB..STY from (select geometry::STGeomFromText(&amp;#39;POINT(0 0)&amp;#39;,0) as [ ]) as ReportsDB;
 2&amp;gt; go
@@ -577,7 +577,7 @@ data-copied-label="已複製！"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;Finally, I managed to exploit this SQL Injection with a payload similar to the one below. What&amp;rsquo;s even better is that it&amp;rsquo;s UNION based.&lt;/p&gt;
+&lt;p&gt;Finally, I managed to exploit this SQL Injection with a payload similar to the one below. What's even better is that it's UNION based.&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;pre&gt;&lt;code&gt;?table=STY as id, @@version as data from (select geometry::STGeomFromText(&amp;#39;POINT(0 0)&amp;#39;,0) as [ ]) as ReportsDB -- &lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
 &lt;button
@@ -591,9 +591,9 @@ data-copied-label="已複製！"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;That&amp;rsquo;s the short story I came across. MSSQL&amp;rsquo;s T-SQL is very powerful, and there are probably more simple ways to exploit it, so it&amp;rsquo;s always worth a try.&lt;/p&gt;</description></item><item><title>HITCON 2023 x DEVCORE Wargame: My todolist Write-up</title><link>https://cyku.tw/blog/hitcon-2023-devocre-wargame-mytodolist/</link><pubDate>Mon, 18 Sep 2023 18:16:37 +0800</pubDate><guid>https://cyku.tw/blog/hitcon-2023-devocre-wargame-mytodolist/</guid><description>
+&lt;p&gt;That's the short story I came across. MSSQL's T-SQL is very powerful, and there are probably more simple ways to exploit it, so it's always worth a try.&lt;/p&gt;</description></item><item><title>HITCON 2023 x DEVCORE Wargame: My todolist Write-up</title><link>https://cyku.tw/blog/hitcon-2023-devocre-wargame-mytodolist/</link><pubDate>Mon, 18 Sep 2023 18:16:37 +0800</pubDate><guid>https://cyku.tw/blog/hitcon-2023-devocre-wargame-mytodolist/</guid><description>
 &lt;p&gt;為了 HITCON 2023 活動，我今年也在企業攤位上準備了三題趣味性質的 Wargame 題目讓參賽者在聽完議程的空閒之餘可以享受一下親自動手解題的快樂，而除了我所準備的題目以外，包括其他所有題目都可以在以下的 GitHub repository 裡找到：&lt;a href="https://github.com/DEVCORE-Wargame/HITCON-2023"target="_blank" rel="noopener"&gt;https://github.com/DEVCORE-Wargame/HITCON-2023&lt;/a&gt;。&lt;/p&gt;
-&lt;p&gt;這次準備的題目分別是 What&amp;rsquo;s my IP、Submit flag 和 My todolist。第一個題目 What&amp;rsquo;s my IP 只要看程式碼就會知道是個 HTTP header 偽造 IP 加上 SQL Injectin 利用的簡單題，只是活動期間參賽者們得憑著經驗與駭客直覺以黑箱方式找出弱點的存在。第二個題目 Submit flag 就是一個經典的 Race Condition，是一個老梗但也是滲透測試中經常被忽略的細節，為了提高成功率從而避免讓參加者浪費太多時間，我特地在中間插入不必要的 sleep，雖然可能讓題目變得過於簡單，希望至少能提醒大家回想起還存在這種弱點就太好了。&lt;/p&gt;
+&lt;p&gt;這次準備的題目分別是 What's my IP、Submit flag 和 My todolist。第一個題目 What's my IP 只要看程式碼就會知道是個 HTTP header 偽造 IP 加上 SQL Injectin 利用的簡單題，只是活動期間參賽者們得憑著經驗與駭客直覺以黑箱方式找出弱點的存在。第二個題目 Submit flag 就是一個經典的 Race Condition，是一個老梗但也是滲透測試中經常被忽略的細節，為了提高成功率從而避免讓參加者浪費太多時間，我特地在中間插入不必要的 sleep，雖然可能讓題目變得過於簡單，希望至少能提醒大家回想起還存在這種弱點就太好了。&lt;/p&gt;
 &lt;p&gt;最後一個題目也是本篇文章想要和大家分享的主題：My todolist。從結論而言，這是一個簡單的 Json.NET 反序列化漏洞的白箱題目，存在漏洞的位置是在程式碼 &lt;a href="https://github.com/DEVCORE-Wargame/HITCON-2023/blob/main/challenges/web/My%20todolist/MyTodolist/MyTodolist/Extensions/WebExtension.cs#L20"target="_blank" rel="noopener"&gt;Extensions/WebExtension.cs&lt;/a&gt; 的第 20 行，但我想稍微和大家分享題目的由來。&lt;/p&gt;
 &lt;p&gt;題目起源於我曾經在某些程式中看過類似以下的 Deep Copy 實作：&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
@@ -651,7 +651,7 @@ data-copied-label="已複製！"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;當我們序列化 Dictionary 時，我們所插入的任何 key 和 value 的 pair 都和 $type 屬性值在同一個層級，那假設我們 Dictionary 內含有值為 &amp;ldquo;$type&amp;rdquo; 的 key 時，會發生什麼事情？&lt;/p&gt;
+&lt;p&gt;當我們序列化 Dictionary 時，我們所插入的任何 key 和 value 的 pair 都和 $type 屬性值在同一個層級，那假設我們 Dictionary 內含有值為 &amp;quot;$type&amp;quot; 的 key 時，會發生什麼事情？&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-csharp" data-lang="csharp"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;Dictionary&amp;lt;&lt;span style="color:#66d9ef"&gt;string&lt;/span&gt;, &lt;span style="color:#66d9ef"&gt;string&lt;/span&gt;&amp;gt; source = &lt;span style="color:#66d9ef"&gt;new&lt;/span&gt; Dictionary&amp;lt;&lt;span style="color:#66d9ef"&gt;string&lt;/span&gt;, &lt;span style="color:#66d9ef"&gt;string&lt;/span&gt;&amp;gt;();
 &lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;source.Add(&lt;span style="color:#e6db74"&gt;&amp;#34;$type&amp;#34;&lt;/span&gt;, &lt;span style="color:#e6db74"&gt;&amp;#34;System.Web.Security.RolePrincipal, System.Web, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a&amp;#34;&lt;/span&gt;);
@@ -671,7 +671,7 @@ data-copied-label="已複製！"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;會得到一個例外錯誤：&lt;/p&gt;
-&lt;p&gt;&amp;gt; Newtonsoft.Json.JsonSerializationException: &amp;lsquo;Type specified in JSON &amp;lsquo;System.Web.Security.RolePrincipal, System.Web, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a&amp;rsquo; is not compatible with &amp;lsquo;System.Collections.Generic.Dictionary`2[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089&amp;rsquo;. Path &amp;lsquo;$type&amp;rsquo;, line 1, position 236.&amp;rsquo;&lt;/p&gt;
+&lt;p&gt;&amp;gt; Newtonsoft.Json.JsonSerializationException: 'Type specified in JSON 'System.Web.Security.RolePrincipal, System.Web, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b03f5f7f11d50a3a' is not compatible with 'System.Collections.Generic.Dictionary`2[[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089],[System.String, mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089]], mscorlib, Version=4.0.0.0, Culture=neutral, PublicKeyToken=b77a5c561934e089'. Path '$type', line 1, position 236.'&lt;/p&gt;
 &lt;p&gt;若建立 debug 斷點將 JsonConvert.SerializeObject 的結果字串印出來會得到：&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-json" data-lang="json"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;{
@@ -1050,7 +1050,7 @@ data-copied-label="已複製！"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;嗯 &amp;hellip; &amp;hellip;&lt;/p&gt;
+&lt;p&gt;嗯 ... ...&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2022/08/image-11.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
 &lt;p&gt;應該可以跑ㄅ，反正 exploit 無副作用，總之先跑跑看 &lt;a href="https://github.com/ly4k/PwnKit/"target="_blank" rel="noopener"&gt;PwnKit&lt;/a&gt;。&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2022/08/image-12.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
@@ -1233,7 +1233,7 @@ data-copied-label="已複製！"
 &lt;li&gt;開啟 RDP，開放防火牆，登入&lt;/li&gt;
 &lt;li&gt;彈一個 system 反連 shell&lt;/li&gt;
 &lt;li&gt;強制關閉 UAC 但需要重啟&lt;/li&gt;
-&lt;li&gt;&amp;hellip; &amp;hellip; 等&lt;/li&gt;
+&lt;li&gt;... ... 等&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;但身為一名具有高道德心、專業意識的紅隊演練人員兼白帽駭客兼資深工程師兼資訊專家，我必須發揮我所有的聰明才智，選擇變動最小、不會影響到服務運作的手段。&lt;/p&gt;
 &lt;p&gt;因此我選擇了：&lt;/p&gt;
@@ -1345,7 +1345,7 @@ data-copied-label="已複製！"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;接著是找到 DC 的 IP 位址 &amp;hellip;&lt;/p&gt;
+&lt;p&gt;接著是找到 DC 的 IP 位址 ...&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
 &lt;div&gt;&lt;pre&gt;&lt;code&gt;C:\&amp;gt;nltest /dclist:NTUSTsec.hitcon
 找不到可取得 DC 清單的 DC。Status = 1355 0x54b ERROR_NO_SUCH_DOMAIN
@@ -2054,7 +2054,7 @@ data-copied-label="已複製！"
 &lt;img src="https://cyku.tw/images/2020/03/VolgaCTF_2020_Qualifier_library_05.png" alt="VolgaCTF_2020_Qualifier_library_05" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
 &lt;p&gt;Flag：&lt;code&gt;VolgaCTF_6751602deea2a308ab611eeef7a4e961&lt;/code&gt;&lt;/p&gt;
 &lt;h2&gt;User Center - 300 分&lt;span class="hx:absolute hx:-mt-20" id="user-center---300-分"&gt;&lt;/span&gt;
-&lt;a href="#user-center---300-%e5%88%86" class="subheading-anchor" aria-label="此章節的永久連結"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;這道題目一樣有個註冊、登入功能，而右上角還有 Report Bug 的按鈕，題目敘述是「Steal admin&amp;rsquo;s cookie!」，所以很清楚地說明了是 Cross-Site Scripting 題目。&lt;/p&gt;
+&lt;a href="#user-center---300-%e5%88%86" class="subheading-anchor" aria-label="此章節的永久連結"&gt;&lt;/a&gt;&lt;/h2&gt;&lt;p&gt;這道題目一樣有個註冊、登入功能，而右上角還有 Report Bug 的按鈕，題目敘述是「Steal admin's cookie!」，所以很清楚地說明了是 Cross-Site Scripting 題目。&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2020/03/VolgaCTF_2020_Qualifier_library_06.png" alt="VolgaCTF_2020_Qualifier_library_06" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
 &lt;p&gt;官網主要功能都用 JavaScript 在前端實現，所以來看看前端完整的 js 程式碼（微長）：&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
@@ -3777,12 +3777,12 @@ data-copied-label="已複製！"
 &lt;p&gt;原始的題目說明很單純：&lt;/p&gt;
 &lt;blockquote&gt;
 &lt;h4&gt;Criminals&lt;span class="hx:absolute hx:-mt-20" id="criminals"&gt;&lt;/span&gt;
-&lt;a href="#criminals" class="subheading-anchor" aria-label="此章節的永久連結"&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Hey, Rebellious member, let&amp;rsquo;s hack this Bloodsuckers web app. I think they keep some secret.
+&lt;a href="#criminals" class="subheading-anchor" aria-label="此章節的永久連結"&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Hey, Rebellious member, let's hack this Bloodsuckers web app. I think they keep some secret.
 點開網頁應用程式的連結，也是一個很單純的搜尋頁面：&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2017/10/pwn2win-ctf-2017-write-up-web-criminals-1.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
 &lt;p&gt;簡單嘗試一下 /robots.txt、/.git/、/.svn/ 等路徑，發現都是 404 的結果，再配合題目敘述，推測可能是要打 SQL Injection。&lt;/p&gt;
-&lt;p&gt;嘗試 Fuzzing 所有的欄位，直接全部輸入一些奇怪符號「aaa&amp;rsquo;&amp;quot;&amp;rsquo;#,」，順利噴出一連串錯誤訊息，並且發現 Order 欄位是 Injectable 的。&lt;/p&gt;
+&lt;p&gt;嘗試 Fuzzing 所有的欄位，直接全部輸入一些奇怪符號「aaa'&amp;quot;'#,」，順利噴出一連串錯誤訊息，並且發現 Order 欄位是 Injectable 的。&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2017/10/pwn2win-ctf-2017-write-up-web-criminals-2.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
 &lt;p&gt;測試了一下並根據錯誤訊息，發現後台使用的 DBMS 為 PostgreSQL，並且使用 Hibernate 的 ORM 框架。而查詢的 Query 格式如下，其中 &lt;strong&gt;{{ INJECTABLE }}&lt;/strong&gt; 即為注入點：&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
@@ -3827,7 +3827,7 @@ data-copied-label="已複製！"
 &lt;/div&gt;
 &lt;/div&gt;
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2017/10/pwn2win-ctf-2017-write-up-web-criminals-5.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
-&lt;p&gt;緊接著利用 CAST( &amp;hellip; AS type ) 的子句觸發轉型錯誤的 Error，讓資料噴出來，順利獲得 DB 的使用者&lt;/p&gt;
+&lt;p&gt;緊接著利用 CAST( ... AS type ) 的子句觸發轉型錯誤的 Error，讓資料噴出來，順利獲得 DB 的使用者&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2017/10/pwn2win-ctf-2017-write-up-web-criminals-6.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
 &lt;p&gt;偷懶直接使用網上的 Cheat Sheet 中的 Payload，想將 table dump 出來&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
@@ -3855,7 +3855,7 @@ data-copied-label="已複製！"
 &lt;p&gt;結果卻噴出這個錯誤訊息 Σ(T□T)&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2017/10/pwn2win-ctf-2017-write-up-web-criminals-7.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
 &lt;p&gt;原來是因為 Query 中的 table 不是真實的 table，Hibernate 會將其再映射到資料庫中真實的 table，此 Query 似乎也不是普通的 SQL，是一種包裝過的 HQL。&lt;/p&gt;
-&lt;p&gt;於是我就踏上尋找如何繞過 Hibernate 限制的方法的旅途，但一直沒有搜尋到最重要的關鍵字，導致遲遲沒有結果。想嘗試將 Query 包成字串再讓其動態執行，但所爬到的資料都是利用建立自定義 function，再以 EXECUTE &amp;hellip; USING &amp;hellip; 敘述句來將字串作為 Query 執行，但在這題完全派不上用場 QQ。&lt;/p&gt;
+&lt;p&gt;於是我就踏上尋找如何繞過 Hibernate 限制的方法的旅途，但一直沒有搜尋到最重要的關鍵字，導致遲遲沒有結果。想嘗試將 Query 包成字串再讓其動態執行，但所爬到的資料都是利用建立自定義 function，再以 EXECUTE ... USING ... 敘述句來將字串作為 Query 執行，但在這題完全派不上用場 QQ。&lt;/p&gt;
 &lt;p&gt;比賽期間因為恰好有事沒有辦法解題，所以當在解這道題目時比賽也早已結束，而搜尋了數十篇文章資料都沒有結果，在無計可施的情況下，只好豁出去求助某位大神能否指引方向，那位大神看到後果然秒回我一個可以參考的簡報資料：&lt;/p&gt;
 &lt;p&gt;&lt;a href="https://www.slideshare.net/0ang3el/new-methods-for-exploiting-orm-injections-in-java-applications"target="_blank" rel="noopener"&gt;New methods for exploiting ORM injections in Java applications by Mikhail Egorov and Sergey Soldatov&lt;/a&gt;&lt;/p&gt;
 &lt;p&gt;其中最關鍵的是 query_to_xml 這個函式，正是可以將某字串作為 Query 執行並將結果轉成 xml 回傳的神器！&lt;/p&gt;
@@ -4007,12 +4007,12 @@ data-copied-label="已複製！"
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2017/10/pwn2win-ctf-2017-write-up-web-criminals-13.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
 &lt;p&gt;總結一下，除了那簡報資料提及的 ORM Injection 技巧外，當遇到 PostgreSQL 的 Error-Based Injection 時，也能嘗試以下幾種方式將字串強制轉型成數字來達到利用 Error 獲取資料：&lt;/p&gt;
 &lt;ul&gt;
-&lt;li&gt;CAST( &amp;hellip; AS int )&lt;/li&gt;
-&lt;li&gt;CAST( ( chr(95) || &amp;hellip; ) AS int)&lt;/li&gt;
-&lt;li&gt;int4( &amp;hellip; )&lt;/li&gt;
-&lt;li&gt;int8( &amp;hellip; )&lt;/li&gt;
-&lt;li&gt;float4( &amp;hellip; )&lt;/li&gt;
-&lt;li&gt;float8( &amp;hellip; )&lt;/li&gt;
+&lt;li&gt;CAST( ... AS int )&lt;/li&gt;
+&lt;li&gt;CAST( ( chr(95) || ... ) AS int)&lt;/li&gt;
+&lt;li&gt;int4( ... )&lt;/li&gt;
+&lt;li&gt;int8( ... )&lt;/li&gt;
+&lt;li&gt;float4( ... )&lt;/li&gt;
+&lt;li&gt;float8( ... )&lt;/li&gt;
 &lt;/ul&gt;
 &lt;p&gt;這段解題的路上真的非常坎坷，對 CTF 無經驗、對 Hibernate 毫無觀念、對 PostgreSQL 完全沒有接觸，感覺就像是裸身拿著一根樹枝參加世界大戰，在路上撿到一把左輪手槍，一路拚命爬到旗子前，結果發現大戰早已結束 N 個世紀。&lt;/p&gt;
 &lt;p&gt;但是過程中真的累積到不少寶貴、難得的經驗，很適合給像我這樣的新手作練習。似乎 Hibernate 也是很常見 Java 應用程式使用的框架，值得在有空時好好研究一下 Hibernate 的架構以及 HQL 和 SQL 的差異性。&lt;/p&gt;</description></item><item><title>透過 LFI 引入 PHP session 檔案觸發 RCE</title><link>https://cyku.tw/blog/lfi-leads-to-rce-via-session-file/</link><pubDate>Sat, 26 Aug 2017 19:33:55 +0800</pubDate><guid>https://cyku.tw/blog/lfi-leads-to-rce-via-session-file/</guid><description>
@@ -4126,11 +4126,11 @@ data-copied-label="已複製！"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;但結果卻是失敗的，理由是引號「 &amp;rsquo; 」、「 &amp;quot; 」都被網站跳脫成「 &amp;rsquo; 」、「 &amp;quot; 」。&lt;/p&gt;
+&lt;p&gt;但結果卻是失敗的，理由是引號「 ' 」、「 &amp;quot; 」都被網站跳脫成「 ' 」、「 &amp;quot; 」。&lt;/p&gt;
 &lt;p&gt;此處就必須用到 PHP Array 的一個有趣特性，依據官方的說法&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2017/08/lfi_leads_to_rce_via_session_file_3.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
 &lt;blockquote&gt;
-&lt;p&gt;包含有合法整數型值的字符串會被轉換為整數型。例如鍵名 &amp;ldquo;8&amp;rdquo; 實際會被儲存為 8。但是 &amp;ldquo;08&amp;rdquo; 則不會強制轉換，因為其不是一個合法的十進制數值。
+&lt;p&gt;包含有合法整數型值的字符串會被轉換為整數型。例如鍵名 &amp;quot;8&amp;quot; 實際會被儲存為 8。但是 &amp;quot;08&amp;quot; 則不會強制轉換，因為其不是一個合法的十進制數值。
 這意味著當請求的 GET 參數長這個樣子&lt;/p&gt;
 &lt;/blockquote&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
@@ -4146,7 +4146,7 @@ data-copied-label="已複製！"
 &lt;/button&gt;
 &lt;/div&gt;
 &lt;/div&gt;
-&lt;p&gt;我們就可以透過 $_GET[&amp;lsquo;1&amp;rsquo;] 或 $_GET[1] 取得 &amp;lsquo;Hello,world!&amp;rsquo; 的字串&lt;/p&gt;
+&lt;p&gt;我們就可以透過 $_GET['1'] 或 $_GET[1] 取得 'Hello,world!' 的字串&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2017/08/lfi_leads_to_rce_via_session_file_4.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
 &lt;p&gt;即便引號被跳脫，我們仍然能順利獲取 GET 參數的內容，所以只要將原本的 payload 替換成以 $_GET[1] 獲取指令即可。&lt;/p&gt;
 &lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
