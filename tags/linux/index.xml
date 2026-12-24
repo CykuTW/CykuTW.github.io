@@ -1,4 +1,45 @@
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>cyku.tw – Linux</title><link>https://cyku.tw/tags/linux/</link><description>Recent content in Linux on cyku.tw</description><generator>Hugo -- gohugo.io</generator><language>zh-TW</language><lastBuildDate>Fri, 17 Mar 2017 17:27:32 +0800</lastBuildDate><atom:link href="https://cyku.tw/tags/linux/index.xml" rel="self" type="application/rss+xml"/><item><title>Apricity OS: 安裝中文輸入法 fcitx-chewing</title><link>https://cyku.tw/blog/apricity-os-fcitx-chewing/</link><pubDate>Fri, 17 Mar 2017 17:27:32 +0800</pubDate><guid>https://cyku.tw/blog/apricity-os-fcitx-chewing/</guid><description>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>cyku.tw – Linux</title><link>https://cyku.tw/tags/linux/</link><description>Recent content in Linux on cyku.tw</description><generator>Hugo -- gohugo.io</generator><language>zh-TW</language><lastBuildDate>Fri, 17 Mar 2017 17:27:32 +0800</lastBuildDate><atom:link href="https://cyku.tw/tags/linux/index.xml" rel="self" type="application/rss+xml"/><item><title>Apricity OS: Installing the Chinese Input Method fcitx-chewing</title><link>https://cyku.tw/english/apricity-os-fcitx-chewing/</link><pubDate>Fri, 17 Mar 2017 17:27:32 +0800</pubDate><guid>https://cyku.tw/english/apricity-os-fcitx-chewing/</guid><description>
+&lt;p&gt;&lt;em&gt;This post was translated from the &lt;a href="https://cyku.tw/blog/apricity-os-fcitx-chewing/"&gt;Chinese original&lt;/a&gt; by Claude.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;Apricity OS sticks to the principle of Simple: a freshly installed system has no extra input methods by default, so you need to know how to install a Chinese input method yourself. This post covers how to install fcitx, a common Linux input method framework, and the classic Chewing Zhuyin input method on Apricity OS, along with problems you might run into.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/fcitx-1.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;h3&gt;Installing fcitx&lt;span class="hx:absolute hx:-mt-20" id="installing-fcitx"&gt;&lt;/span&gt;
+&lt;a href="#installing-fcitx" class="subheading-anchor" aria-label="此章節的永久連結"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;fcitx is nicknamed the &amp;quot;Little Penguin input method&amp;quot;. Compared with ibus, another common input method engine on Linux, I personally prefer fcitx. Chewing is a well-known Chinese Zhuyin input method on Linux; the difference is that Chewing relies on input method software such as fcitx or ibus to work.&lt;/p&gt;
+&lt;p&gt;There are three things to install:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;&lt;strong&gt;fcitx-im&lt;/strong&gt; : the core of fcitx. fcitx-im installs all the extra packages you need, including fcitx, fcitx-gtk2, fcitx-gtk3 and so on.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;fcitx-configtool&lt;/strong&gt; : fcitx's configuration tool package. You need it to launch the Fcitx graphical configuration tool.&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;fcitx-chewing&lt;/strong&gt; : the most important part. Only after installing this package can fcitx support the Chewing Zhuyin input method.&lt;br&gt;
+The installation is simple: use the yaourt package manager and run the following commands in order:&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;yaourt -Sy fcitx-im&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;yaourt -S fcitx-configtool&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;&lt;strong&gt;yaourt -S fcitx-chewing&lt;/strong&gt;&lt;br&gt;
+When it's done, look through All Applications and you'll see two fcitx entries. The one in the green box in the picture launches fcitx, and the one in the red box is the graphical configuration tool. If fcitx-configtool isn't installed, running the program in the red box does nothing.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/fcitx-2.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;After the first installation you need to start it manually; after that, fcitx should start automatically on every reboot.&lt;/p&gt;
+&lt;h3&gt;Failing on the First Try&lt;span class="hx:absolute hx:-mt-20" id="failing-on-the-first-try"&gt;&lt;/span&gt;
+&lt;a href="#failing-on-the-first-try" class="subheading-anchor" aria-label="此章節的永久連結"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Next comes the most annoying part. Most tutorials tell you to create a ~/.xprofile file and set three environment variables, GTK_IM_MODULE, QT_IM_MODULE and XMODIFIERS, to make sure fcitx gets enabled. But my first attempts kept failing. I also tried other possible files, such as ~/.xinitrc, and still failed. Later, reading the documentation carefully, I found that the fcitx-diagnose command can diagnose where the problem is.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/fcitx-3.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;The diagnosis showed that the environment variables I had clearly set in ~/.xprofile were reported as not set. My guess is that, for some reason, ~/.xprofile isn't loaded when logging in to the system (forgive me for not being able to find the cause; if anyone knows, I'd be grateful for the information o(_ _)o ).&lt;/p&gt;
+&lt;p&gt;To work around this, you can add the following environment variable settings to the end of /etc/profile. According to what I dug up, /etc/profile affects every user on the system, but this system is only used on my personal computer, so that's fine.&lt;/p&gt;
+&lt;div class="hextra-code-block hx:relative hx:mt-6 hx:first:mt-0 hx:group/code"&gt;
+&lt;div&gt;&lt;div class="highlight"&gt;&lt;pre tabindex="0" style="color:#f8f8f2;background-color:#272822;-moz-tab-size:4;-o-tab-size:4;tab-size:4;-webkit-text-size-adjust:none;"&gt;&lt;code class="language-bash" data-lang="bash"&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;export GTK_IM_MODULE&lt;span style="color:#f92672"&gt;=&lt;/span&gt;fcitx
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;export QT_IM_MODULE&lt;span style="color:#f92672"&gt;=&lt;/span&gt;fcitx
+&lt;/span&gt;&lt;/span&gt;&lt;span style="display:flex;"&gt;&lt;span&gt;export XMODIFIERS&lt;span style="color:#f92672"&gt;=&lt;/span&gt;&lt;span style="color:#e6db74"&gt;&amp;#34;@im=fcitx&amp;#34;&lt;/span&gt;&lt;/span&gt;&lt;/span&gt;&lt;/code&gt;&lt;/pre&gt;&lt;/div&gt;&lt;/div&gt;&lt;div class="hextra-code-copy-btn-container hx:opacity-0 hx:transition hx:group-hover/code:opacity-100 hx:flex hx:gap-1 hx:absolute hx:m-[11px] hx:right-0 hx:top-0"&gt;
+&lt;button
+class="hextra-code-copy-btn hx:group/copybtn hx:cursor-pointer hx:transition-all hx:active:opacity-50 hx:bg-primary-700/5 hx:border hx:border-black/5 hx:text-gray-600 hx:hover:text-gray-900 hx:rounded-md hx:p-1.5 hx:dark:bg-primary-300/10 hx:dark:border-white/10 hx:dark:text-gray-400 hx:dark:hover:text-gray-50"
+title="複製程式碼"
+aria-label="複製程式碼"
+data-copied-label="已複製！"
+&gt;
+&lt;div class="hextra-copy-icon hx:group-[.copied]/copybtn:hidden hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;div class="hextra-success-icon hx:hidden hx:group-[.copied]/copybtn:block hx:pointer-events-none hx:h-4 hx:w-4"&gt;&lt;/div&gt;
+&lt;/button&gt;
+&lt;/div&gt;
+&lt;/div&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/fcitx-4.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;If you run into other problems, feel free to share them in a comment below the post, or refer to Arch Linux's official documentation.&lt;/p&gt;
+&lt;p&gt;&lt;a href="https://wiki.archlinux.org/index.php/Fcitx_%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29"target="_blank" rel="noopener"&gt;Arch Wiki - Fcitx (Simplified Chinese)&lt;/a&gt;&lt;/p&gt;</description></item><item><title>Apricity OS: 安裝中文輸入法 fcitx-chewing</title><link>https://cyku.tw/blog/apricity-os-fcitx-chewing/</link><pubDate>Fri, 17 Mar 2017 17:27:32 +0800</pubDate><guid>https://cyku.tw/blog/apricity-os-fcitx-chewing/</guid><description>
 &lt;p&gt;Apricity OS 秉持 Simple 的原則，系統安裝完預設是不會有其他額外輸入法存在，因此必須了解如何自行安裝中文輸入法。介紹如何在 Apricity OS 中安裝 Linux 常見的 fcitx 輸入法框架、經典的新酷音注音輸入法以及可能碰上的問題。&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/fcitx-1.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
 &lt;h3&gt;安裝 fcitx&lt;span class="hx:absolute hx:-mt-20" id="安裝-fcitx"&gt;&lt;/span&gt;
@@ -38,7 +79,82 @@ data-copied-label="已複製！"
 &lt;/div&gt;
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/fcitx-4.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
 &lt;p&gt;若朋友們有發現其他問題，可以在文章底下留言分享，或是參考 Arch Linux 的官方文件。&lt;/p&gt;
-&lt;p&gt;&lt;a href="https://wiki.archlinux.org/index.php/Fcitx_%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29"target="_blank" rel="noopener"&gt;Arch Wiki - Fcitx (简体中文)&lt;/a&gt;&lt;/p&gt;</description></item><item><title>Apricity OS: 什麼？你也想安裝 Apricity？</title><link>https://cyku.tw/blog/apricity-os-install/</link><pubDate>Sat, 04 Mar 2017 00:22:44 +0800</pubDate><guid>https://cyku.tw/blog/apricity-os-install/</guid><description>
+&lt;p&gt;&lt;a href="https://wiki.archlinux.org/index.php/Fcitx_%28%E7%AE%80%E4%BD%93%E4%B8%AD%E6%96%87%29"target="_blank" rel="noopener"&gt;Arch Wiki - Fcitx (简体中文)&lt;/a&gt;&lt;/p&gt;</description></item><item><title>Apricity OS: What? You Want to Install Apricity Too?</title><link>https://cyku.tw/english/apricity-os-install/</link><pubDate>Sat, 04 Mar 2017 00:22:44 +0800</pubDate><guid>https://cyku.tw/english/apricity-os-install/</guid><description>
+&lt;p&gt;&lt;em&gt;This post was translated from the &lt;a href="https://cyku.tw/blog/apricity-os-install/"&gt;Chinese original&lt;/a&gt; by Claude.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;People often notice that the operating system on my laptop looks a bit stylish and ask what it is, so I'm writing a post introducing Apricity OS. Next time someone asks, I can just send them the post XD&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/apricity-1.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;h3&gt;About Apricity OS&lt;span class="hx:absolute hx:-mt-20" id="about-apricity-os"&gt;&lt;/span&gt;
+&lt;a href="#about-apricity-os" class="subheading-anchor" aria-label="此章節的永久連結"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Apricity OS is an operating system based on Arch Linux, meaning Apricity is a derivative of Arch Linux, and Arch Linux in turn is one of the many distributions of the well-known open-source operating system Linux.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/apricity-2.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;&lt;a href="https://apricityos.com/"target="_blank" rel="noopener"&gt;Apricity OS official site&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Background: &lt;a href="https://zh.wikipedia.org/wiki/Arch_Linux"target="_blank" rel="noopener"&gt;Wikipedia - Arch Linux&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Background: &lt;a href="https://zh.wikipedia.org/wiki/Linux"target="_blank" rel="noopener"&gt;Wikipedia - Linux&lt;/a&gt;&lt;br&gt;
+Apricity's slogan on its official site is&lt;/li&gt;
+&lt;/ul&gt;
+&lt;blockquote&gt;
+&lt;h5&gt;Simple, Beautiful, Linux.&lt;span class="hx:absolute hx:-mt-20" id="simple-beautiful-linux"&gt;&lt;/span&gt;
+&lt;a href="#simple-beautiful-linux" class="subheading-anchor" aria-label="此章節的永久連結"&gt;&lt;/a&gt;&lt;/h5&gt;
+&lt;/blockquote&gt;
+&lt;p&gt;You can tell Apricity's goal is to build a lightweight, elegant Linux operating system. After trying it for a while, I think it really lives up to the slogan: the whole interface is very simple, easy to understand and clean, to the point that I'd have no problem recommending it to the general public.&lt;/p&gt;
+&lt;h3&gt;How to Install Apricity OS&lt;span class="hx:absolute hx:-mt-20" id="how-to-install-apricity-os"&gt;&lt;/span&gt;
+&lt;a href="#how-to-install-apricity-os" class="subheading-anchor" aria-label="此章節的永久連結"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;h4&gt;Step 1. Make a Linux Live USB Drive (on Windows)&lt;span class="hx:absolute hx:-mt-20" id="step-1-make-a-linux-live-usb-drive-on-windows"&gt;&lt;/span&gt;
+&lt;a href="#step-1-make-a-linux-live-usb-drive-on-windows" class="subheading-anchor" aria-label="此章節的永久連結"&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;What is a &amp;quot;Linux Live USB drive&amp;quot;? It means writing a Linux operating system onto a USB drive and booting directly from it, so you can use the system without installing it to the hard disk. So we first need to make an Apricity OS Live drive and boot it; the system includes the Apricity OS installation guide, which is how we install Apricity OS onto the machine's hard disk.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/apricity-3.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;First, download the tool for making it, USB Writer → &lt;a href="https://sourceforge.net/projects/usbwriter/"target="_blank" rel="noopener"&gt;Download from SourceForge&lt;/a&gt;&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;Next, download the Apricity OS ISO image → &lt;a href="https://apricityos.com/download"target="_blank" rel="noopener"&gt;Apricity OS official site&lt;/a&gt;. When downloading, choose Stable Downloads; the Development builds below are for developers. You can choose the Gnome or the Cinnamon edition. The two look somewhat different, so just pick whichever you like; I chose Gnome.&lt;/p&gt;
+&lt;ul&gt;
+&lt;li&gt;Gnome screen showcase &lt;a href="https://www.youtube.com/watch?v=e0Abu5aNGls"target="_blank" rel="noopener"&gt;Youtube&lt;/a&gt;&lt;/li&gt;
+&lt;li&gt;Cinnamon screen showcase &lt;a href="https://www.youtube.com/watch?v=zin_ceyg_io"target="_blank" rel="noopener"&gt;Youtube&lt;/a&gt;&lt;br&gt;
+Next, prepare a clean USB drive and format it as FAT32.&lt;/li&gt;
+&lt;/ul&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/apricity-4.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;Then run USB Writer, select the Apricity OS image and the USB device to write to, and press Write to let it slowly write.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/apricity-5.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;Once writing is done, you can boot Apricity OS from this USB drive.&lt;/p&gt;
+&lt;h4&gt;Additional Notes&lt;span class="hx:absolute hx:-mt-20" id="additional-notes"&gt;&lt;/span&gt;
+&lt;a href="#additional-notes" class="subheading-anchor" aria-label="此章節的永久連結"&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Because USB Writer writes directly to the USB device, the drive can no longer be used normally afterwards. Windows' Disk Management shows what's going on.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/apricity-6.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/apricity-7.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;You can see a disk at the bottom with the same size as the USB drive. Sharp readers will have noticed that, because USB Writer wrote a complete OS to it, the disk space shows up as unallocated. So just delete all the space and reallocate it, and it goes back to being a normal USB drive.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/apricity-8.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;You can search Google for &amp;quot;USB space disappeared&amp;quot; and use Diskpart, which Windows provides, to restore it.&lt;/p&gt;
+&lt;h4&gt;Step 2. Boot Apricity OS from the USB Drive&lt;span class="hx:absolute hx:-mt-20" id="step-2-boot-apricity-os-from-the-usb-drive"&gt;&lt;/span&gt;
+&lt;a href="#step-2-boot-apricity-os-from-the-usb-drive" class="subheading-anchor" aria-label="此章節的永久連結"&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Most computers these days offer a boot menu where you can choose which device to boot from; my Gigabyte laptop, for example, has an F12 Boot Menu. If there's no Boot Menu, you have to go into the BIOS, find the boot options and give USB the highest priority. Since every BIOS does this differently, I'm afraid I can't explain it in detail here.&lt;/p&gt;
+&lt;p&gt;An example F12 Boot Menu (source: &lt;a href="https://zhidao.baidu.com/question/1767304423393167820.html"target="_blank" rel="noopener"&gt;Baidu Zhidao&lt;/a&gt;):&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://gss0.baidu.com/-vo3dSag_xI4khGko9WTAnF6hhy/zhidao/pic/item/b2de9c82d158ccbff9f390231dd8bc3eb135415f.jpg" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;After booting from USB successfully, the first thing you'll see is this screen; choose the first option, Boot Apricity OS (x86_64), to start it. Even this part is so beautifully made; it truly lives up to the Beautiful in its slogan!&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/apricity-10.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;During the process you'll also see a stream of loading and testing messages. Some people find the wait tiresome, but I rather like watching screens like this XD&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/apricity-11.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;h4&gt;Step 3. Install Apricity OS&lt;span class="hx:absolute hx:-mt-20" id="step-3-install-apricity-os"&gt;&lt;/span&gt;
+&lt;a href="#step-3-install-apricity-os" class="subheading-anchor" aria-label="此章節的永久連結"&gt;&lt;/a&gt;&lt;/h4&gt;&lt;p&gt;Once the system has started, the installation guide should pop up right away. If it doesn't, press the Windows key on the keyboard, choose All Applications, and look for the Install Apricity program.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/apricity-12.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/apricity-13.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;For the language choose Chinese (Taiwan), for the region and time zone choose Asia / Taipei, and for the keyboard just keep Default. There shouldn't be any problems up to here; the trickier part is choosing the disk to install on. If you're using the whole hard disk, just install, but if you're using a partition it's more troublesome.&lt;/p&gt;
+&lt;p&gt;If you're using a partition, you first need another partitioning tool, such as GParted on Linux or the Disk Management tool built into Windows, to carve out the partition you want to install the system on as unallocated space.&lt;/p&gt;
+&lt;p&gt;What if you forgot to do that? Don't worry! Remember the Live operating system? We can install GParted right in the Live system to do the partitioning: open a terminal, enter &amp;quot;yaourt -Sy gparted&amp;quot; to install it, then find GParted in All Applications and run it.&lt;/p&gt;
+&lt;p&gt;Carve out the partition and make sure it shows as &amp;quot;unallocated&amp;quot;, and then you can install the system onto the new partition.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/apricity-14.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;Back to the installation: if you're using the whole disk, choose &amp;quot;Erase disk&amp;quot; and you can go on to the next step, but if you choose &amp;quot;Manual partitioning&amp;quot; you'll need to set up the partitions.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/apricity-15.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;Doing it manually is actually easy too. Ordinary users without special needs can just select the unallocated space and add a partition. If you want a dual-boot setup, make sure the &amp;quot;Install boot loader on&amp;quot; option at the bottom is set to the old system's disk, so Apricity can correctly detect the old system and keep it.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/apricity-16.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;Press OK without hesitation and go on to the next step! As long as the type is set to &amp;quot;Primary partition&amp;quot; and the mount point to &amp;quot;/&amp;quot;, Apricity's installer handles the rest for us automatically.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/apricity-17.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;Next, fill in the user name, computer name and password; it's best not to tick &amp;quot;Log in automatically without asking for the password&amp;quot;.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/apricity-18.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;Finally, it confirms all the installation details with you once more. Once you're sure everything is right, press next and wait for it to finish installing.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/apricity-19.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/apricity-20.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;When you see this screen, you can reboot and enjoy this ridiculously stylish system to your heart's content (´&amp;gt; ω &amp;lt; `)&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/apricity-21.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;</description></item><item><title>Apricity OS: 什麼？你也想安裝 Apricity？</title><link>https://cyku.tw/blog/apricity-os-install/</link><pubDate>Sat, 04 Mar 2017 00:22:44 +0800</pubDate><guid>https://cyku.tw/blog/apricity-os-install/</guid><description>
 &lt;p&gt;常有人看到我的筆電作業系統有點潮，就來詢問是什麼系統，因此就來寫一篇介紹 Apricity OS 的文章，這樣下次有人詢問就能直接貼文章給他XD&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2017/03/apricity-1.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
 &lt;h3&gt;關於 Apricity OS&lt;span class="hx:absolute hx:-mt-20" id="關於-apricity-os"&gt;&lt;/span&gt;

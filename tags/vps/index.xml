@@ -1,4 +1,47 @@
-<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>cyku.tw – VPS</title><link>https://cyku.tw/tags/vps/</link><description>Recent content in VPS on cyku.tw</description><generator>Hugo -- gohugo.io</generator><language>zh-TW</language><lastBuildDate>Sun, 26 Feb 2017 15:16:56 +0800</lastBuildDate><atom:link href="https://cyku.tw/tags/vps/index.xml" rel="self" type="application/rss+xml"/><item><title>Digital Ocean: 申請自己的虛擬主機伺服器</title><link>https://cyku.tw/blog/digital-ocean/</link><pubDate>Sun, 26 Feb 2017 15:16:56 +0800</pubDate><guid>https://cyku.tw/blog/digital-ocean/</guid><description>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom"><channel><title>cyku.tw – VPS</title><link>https://cyku.tw/tags/vps/</link><description>Recent content in VPS on cyku.tw</description><generator>Hugo -- gohugo.io</generator><language>zh-TW</language><lastBuildDate>Sun, 26 Feb 2017 15:16:56 +0800</lastBuildDate><atom:link href="https://cyku.tw/tags/vps/index.xml" rel="self" type="application/rss+xml"/><item><title>Digital Ocean: Getting Your Own Virtual Private Server</title><link>https://cyku.tw/english/digital-ocean/</link><pubDate>Sun, 26 Feb 2017 15:16:56 +0800</pubDate><guid>https://cyku.tw/english/digital-ocean/</guid><description>
+&lt;p&gt;&lt;em&gt;This post was translated from the &lt;a href="https://cyku.tw/blog/digital-ocean/"&gt;Chinese original&lt;/a&gt; by Claude.&lt;/em&gt;&lt;/p&gt;
+&lt;p&gt;This is my first time setting up my own server to play with. A friend of mine uses Digital Ocean, and after reading its introduction I found the prices quite reasonable, and it generously uses SSDs too, so I chose Digital Ocean for my server, and I'm writing this post to record the process along the way.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/02/digital-ocean-1.jpg" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;h3&gt;So What Is Digital Ocean?&lt;span class="hx:absolute hx:-mt-20" id="so-what-is-digital-ocean"&gt;&lt;/span&gt;
+&lt;a href="#so-what-is-digital-ocean" class="subheading-anchor" aria-label="此章節的永久連結"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;Digital Ocean is an American hosting provider that specializes in Virtual Private Server (VPS) cloud services.&lt;br&gt;
+As for what a VPS is? All you need to know is that it basically works just like a server machine!&lt;br&gt;
+So all we need to do is register with Digital Ocean and spend a little money, and we can have our own server!&lt;/p&gt;
+&lt;h3&gt;Registering an Account&lt;span class="hx:absolute hx:-mt-20" id="registering-an-account"&gt;&lt;/span&gt;
+&lt;a href="#registering-an-account" class="subheading-anchor" aria-label="此章節的永久連結"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;You can register in one of two ways:&lt;/p&gt;
+&lt;ol&gt;
+&lt;li&gt;Register directly on the official site: if you register directly, you get a brand-new account with 0 credit.&lt;/li&gt;
+&lt;li&gt;Register through an invitation link: if you register using my invitation link, you get USD$ 10 of free credit, with no effect on how you use it.&lt;/li&gt;
+&lt;/ol&gt;
+&lt;p&gt;&lt;a href="https://www.digitalocean.com/"target="_blank" rel="noopener"&gt;Click to register directly&lt;/a&gt;　&lt;a href="https://m.do.co/c/e75c120ccebc"target="_blank" rel="noopener"&gt;Click to register through the invitation link&lt;/a&gt;&lt;/p&gt;
+&lt;p&gt;As you can see, registering is simple: enter an email and password to create a new account.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/02/digital-ocean-2.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;After creating the account, there are two verification steps.&lt;br&gt;
+Step 1: verify your email by receiving the verification email&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/02/digital-ocean-3.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;Step 2: credit card verification&lt;br&gt;
+This part is more troublesome. Digital Ocean asks you to enter &lt;strong&gt;credit card information for verification&lt;/strong&gt;. If you don't have a credit card, you can also choose to &lt;strong&gt;verify by paying USD$ 5 through PayPal&lt;/strong&gt;.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/02/digital-ocean-4.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;If you have a &lt;strong&gt;Promo Code&lt;/strong&gt;, such as from GitHub's &lt;a href="https://gist.github.com/qas612820704/c72639928b732103a138"target="_blank" rel="noopener"&gt;Student Developer Pack&lt;/a&gt;, remember to fill it in at the bottom of this page.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/02/digital-ocean-5.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;Once registration is complete, you can start creating a Droplet (Digital Ocean's name for a VPS).&lt;/p&gt;
+&lt;h3&gt;Creating a Droplet&lt;span class="hx:absolute hx:-mt-20" id="creating-a-droplet"&gt;&lt;/span&gt;
+&lt;a href="#creating-a-droplet" class="subheading-anchor" aria-label="此章節的永久連結"&gt;&lt;/a&gt;&lt;/h3&gt;&lt;p&gt;First, choose the operating system your server will use. I'm used to Debian / Ubuntu.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/02/digital-ocean-6.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;Next, choose the plan you want. Don't worry, if you want to upgrade later you can change it at any time. Note that the prices here are in US dollars (USD).&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/02/digital-ocean-7.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;For the region, **Singapore** is probably the better choice.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/02/digital-ocean-8.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;You can also choose some extra services, but some of them cost extra, so be careful, for example Backups here.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/02/digital-ocean-9.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;Finally, on the left is the number of servers to create at once, and on the right is the server's name; remember this has nothing to do with your website's domain!&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/02/digital-ocean-10.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;After confirming, wait a few minutes and you'll see a new Droplet has been created.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/02/digital-ocean-11.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;Once it's created, Digital Ocean sends you an email containing the IP and the root password, which you can use to connect to your server directly over SSH.&lt;/p&gt;
+&lt;p&gt;&lt;img src="https://cyku.tw/images/2017/02/digital-ocean-12.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;**Important:** billing starts as soon as a Droplet is created. The monthly fee is converted to an hourly rate and deducted. If you chose the USD$ 5 / month plan, USD$ 0.007 of credit is deducted from your account every hour, and it's charged even if you shut the server down.&lt;/p&gt;
+&lt;p&gt;If you're sure you don't want this Droplet, you can delete it, and then it won't be charged.&lt;img src="https://cyku.tw/images/2017/02/digital-ocean-13.png" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
+&lt;p&gt;If you want to change the settings of an existing Droplet, such as upgrading to the USD$ 10 / month plan or adding services, you can go into the dashboard and change them at any time. There are lots of other interesting and handy services there too, so I'll leave those for you to explore.&lt;/p&gt;</description></item><item><title>Digital Ocean: 申請自己的虛擬主機伺服器</title><link>https://cyku.tw/blog/digital-ocean/</link><pubDate>Sun, 26 Feb 2017 15:16:56 +0800</pubDate><guid>https://cyku.tw/blog/digital-ocean/</guid><description>
 &lt;p&gt;筆者第一次搞自己的伺服器來玩，因為認識的朋友是使用 Digital Ocean，看了一下介紹也覺得價格蠻實惠的，還大方採用 SSD 固態硬碟，所以就選擇 Digital Ocean 來申請伺服器，順便也寫篇文章來記錄一下流程。&lt;/p&gt;
 &lt;p&gt;&lt;img src="https://cyku.tw/images/2017/02/digital-ocean-1.jpg" alt="" data-zoomable loading="lazy" /&gt;&lt;/p&gt;
 &lt;h3&gt;所以 Digital Ocean 是什麼？&lt;span class="hx:absolute hx:-mt-20" id="所以-digital-ocean-是什麼"&gt;&lt;/span&gt;
